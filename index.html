@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Estación Magallanes · Observatorio Astrofísico Automatizado</title>
+  <meta name="description" content="Observatorio independiente de monitoreo astrofísico automatizado y ciencia abierta desde Punta Arenas, Chile. Seguimiento en tiempo real de supernovas, núcleos galácticos activos y eventos transitorios." />
+  <style>
+    :root {
+      --bg: #090c12;
+      --bg-panel: #101724;
+      --bg-panel-alt: #0d131f;
+      --border: #223047;
+      --border-soft: #1a2538;
+      --text: #dbe4ee;
+      --text-strong: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #00e5ff;
+      --magenta: #ff2a9d;
+      --green: #22c55e;
+      --amber: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+      line-height: 1.6;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(0, 229, 255, 0.11), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(255, 42, 157, 0.10), transparent 34%),
+        radial-gradient(circle at 50% 95%, rgba(0, 229, 255, 0.06), transparent 40%);
+      min-height: 100vh;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* BARRA SUPERIOR */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 12, 18, 0.90);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-strong);
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+    .brand:hover { text-decoration: none; }
+
+    .brand img {
+      width: 44px;
+      height: 44px;
+      border-radius: 9px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--text);
+    }
+    .nav-links a:hover {
+      color: var(--cyan);
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .font-switcher {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .font-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .font-btn:hover { color: var(--text-strong); }
+    .font-btn.active {
+      background: #13394f;
+      color: #ffffff;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, #00c4df 0%, #0284c7 100%);
+      color: #04131c !important;
+      font-weight: 800;
+      font-size: 0.94rem;
+      padding: 10px 18px;
+      border-radius: 9px;
+      border: 1px solid rgba(0, 229, 255, 0.65);
+      box-shadow: 0 0 22px rgba(0, 229, 255, 0.22);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      text-decoration: none !important;
+    }
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.38);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--bg-panel);
+      color: var(--text-strong) !important;
+      font-weight: 700;
+      font-size: 0.94rem;
+      padding: 10px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      text-decoration: none !important;
+    }
+    .btn-secondary:hover {
+      border-color: var(--cyan);
+      background: #142034;
+    }
+
+    /* PORTADA PRINCIPAL */
+    .hero {
+      padding: 58px 0 38px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(34, 197, 94, 0.10);
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      color: #86efac;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      line-height: 1.15;
+      color: var(--text-strong);
+      margin: 0 0 16px 0;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--cyan), #8cecff, var(--magenta));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: #b7c6d9;
+      margin: 0 0 24px 0;
+      max-width: 650px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* PANEL LATERAL EN HERO */
+    .station-panel {
+      background: linear-gradient(160deg, #111a2b 0%, #0c121e 100%);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cyan);
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .station-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+
+    .station-panel-title {
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      font-weight: 800;
+    }
+
+    .station-panel-time {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-family: monospace;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-stat {
+      background: rgba(9, 12, 18, 0.65);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .mini-stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .mini-stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--text-strong);
+      line-height: 1.15;
+    }
+
+    .mini-stat-sub {
+      font-size: 0.75rem;
+      color: #7eeeff;
+      margin-top: 3px;
+    }
+
+    .networks-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    .net-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #142033;
+      border: 1px solid #283b59;
+      color: #dbe4ee;
+    }
+
+    /* SECCIONES */
+    section {
+      padding: 36px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--cyan);
+      margin-bottom: 4px;
+    }
+
+    h2 {
+      font-size: 1.6rem;
+      margin: 0;
+      color: var(--text-strong);
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin: 6px 0 0 0;
+      max-width: 720px;
+    }
+
+    /* TARJETAS EN VIVO */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 16px;
+    }
+
+    .event-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--cyan);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .event-card.tns { border-top-color: var(--green); }
+    .event-card.priority { border-top-color: var(--magenta); }
+
+    .event-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .event-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #162235;
+      border: 1px solid #2b3f5e;
+      color: #cbd5e1;
+    }
+
+    .event-oid {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-strong);
+      word-break: break-word;
+    }
+
+    .event-detail {
+      font-size: 0.9rem;
+      color: #c2d1e3;
+      line-height: 1.45;
+    }
+
+    .event-coords {
+      font-family: monospace;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* PILARES Y ARQUITECTURA */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .pillar-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+    }
+
+    .pillar-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .pillar-card h3 {
+      margin: 0 0 8px 0;
+      font-size: 1.12rem;
+      color: var(--text-strong);
+    }
+
+    .pillar-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: #b7c6d9;
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .stage {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+    }
+
+    .stage-step {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+      background: rgba(0, 229, 255, 0.12);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+
+    .stage h3 {
+      margin: 0 0 6px 0;
+      font-size: 1rem;
+      color: var(--text-strong);
+    }
+
+    .stage p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* BANNER FINAL */
+    .cta-box {
+      background: linear-gradient(125deg, rgba(0, 229, 255, 0.11) 0%, rgba(16, 23, 36, 0.96) 55%, rgba(255, 42, 157, 0.11) 100%);
+      border: 1px solid #284260;
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cta-box h2 { font-size: 1.45rem; margin-bottom: 6px; }
+    .cta-box p { margin: 0; color: #c2d1e3; max-width: 680px; font-size: 0.96rem; }
+
+    footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 26px 0 38px 0;
+      margin-top: 24px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="#">
+        <img
+          src="https://raw.githubusercontent.com/Edgardo-Casanova/estacion-magallanes/main/logo.jpeg"
+          alt="Logo Estación Magallanes"
+          onerror="this.style.display='none'"
+        />
+        <span>
+          Estación Magallanes
+          <span class="brand-sub">Punta Arenas · 53° 09' S, 70° 54' W</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Secciones principales">
+        <a href="#envivo">En vivo</a>
+        <a href="#mision">Ciencia abierta</a>
+        <a href="#arquitectura">Arquitectura</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-right">
+        <div class="font-switcher" role="group" aria-label="Tamaño de letra">
+          <button class="font-btn" id="f-sm" onclick="setFontSize('sm')" title="Letra pequeña">Pequeña</button>
+          <button class="font-btn active" id="f-md" onclick="setFontSize('md')" title="Letra normal">Normal</button>
+          <button class="font-btn" id="f-lg" onclick="setFontSize('lg')" title="Letra grande">Grande</button>
+        </div>
+        <a class="btn-primary" href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">
+          Centro de Operaciones →
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="live-badge">
+            <span class="pulse-dot"></span>
+            Monitoreo Astrofísico Automatizado · Operativo 24/7
+          </div>
+          <h1>Vigilancia del <span>Universo Dinámico</span> desde el Extremo Austral</h1>
+          <p class="hero-lead">
+            <strong>Estación Magallanes</strong> es un broker astrofísico independiente y proyecto de ciencia abierta
+            en Punta Arenas, Chile. Procesamos hora a hora alertas de supernovas, núcleos galácticos activos y eventos
+            extremos, conectando datos profesionales de grandes telescopios con investigadores, astrónomos aficionados y público curioso.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">
+              🛰️ Entrar al Centro de Operaciones
+            </a>
+            <a class="btn-secondary" href="#envivo">
+              🌌 Ver últimas detecciones
+            </a>
+          </div>
+          <div class="hero-meta">
+            Acceso público gratuito · Mapas interactivos Aladin Lite · Cartas ópticas DSS2 · Observabilidad local para Magallanes
+          </div>
+        </div>
+
+        <aside class="station-panel" aria-label="Telemetría viva del catálogo">
+          <div class="station-panel-head">
+            <span class="station-panel-title">Telemetría del Catálogo</span>
+            <span class="station-panel-time" id="stat-updated">Sincronizando…</span>
+          </div>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <div class="mini-stat-label">Eventos catalogados</div>
+              <div class="mini-stat-value" id="stat-total">—</div>
+              <div class="mini-stat-sub">Historial acumulado</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Supernovas TNS</div>
+              <div class="mini-stat-value" id="stat-tns">—</div>
+              <div class="mini-stat-sub">Confirmadas IAU</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Últimos 7 días</div>
+              <div class="mini-stat-value" id="stat-week">—</div>
+              <div class="mini-stat-sub">Actividad reciente</div>
+            </div>
+            <div class="mini-stat">
+              <div class="mini-stat-label">Visibles desde Magallanes</div>
+              <div class="mini-stat-value" id="stat-south">—</div>
+              <div class="mini-stat-sub">Dec ≤ +36.85°</div>
+            </div>
+          </div>
+          <div class="networks-row">
+            <span class="net-tag">ZTF (Palomar)</span>
+            <span class="net-tag">Vera C. Rubin / LSST</span>
+            <span class="net-tag">TNS / IAU</span>
+            <span class="net-tag">IA ALeRCE</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="envivo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Pulso en Tiempo Real</div>
+            <h2>Últimas Detecciones Destacadas</h2>
+            <p class="section-desc">
+              Lectura automática directa desde el catálogo maestro de la estación. Para explorar curvas de luz,
+              circulares técnicas, cartas ópticas DSS2 y el visor celeste interactivo, ingresa al Centro de Operaciones.
+            </p>
+          </div>
+          <a class="btn-secondary" href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">
+            Explorar catálogo completo →
+          </a>
+        </div>
+
+        <div class="cards-grid" id="live-events-grid">
+          <div class="event-card">
+            <div class="event-oid">Cargando telemetría…</div>
+            <div class="event-detail">Consultando el catálogo abierto de Estación Magallanes en GitHub.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mision">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Propósito Científico y Ciudadano</div>
+            <h2>Rigor Técnico Abierto a Toda la Comunidad</h2>
+          </div>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <div class="pillar-icon">🔭</div>
+            <h3>Seguimiento Sinóptico Continuo</h3>
+            <p>
+              Rastreamos automáticamente flujos de alertas de observatorios de clase mundial como ZTF y Vera C. Rubin (LSST),
+              cruzándolos con las confirmaciones espectroscópicas oficiales del Transient Name Server (TNS / IAU).
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🧭</div>
+            <h3>Cielo Austral sobre Punta Arenas</h3>
+            <p>
+              Cada evento incorpora cálculo geométrico local para latitud 53°09' S: altura actual, hora de culminación,
+              masa de aire y agenda de objetos observables desde la Patagonia y el hemisferio sur.
+            </p>
+          </div>
+          <div class="pillar-card">
+            <div class="pillar-icon">🛡️</div>
+            <h3>Clasificación, Escudo TNS y Acceso Libre</h3>
+            <p>
+              Combinamos clasificación con IA (ALeRCE), análisis cinético de curvas de luz y verificación anti-duplicidad
+              para publicar expedientes claros que sirven tanto a colegas técnicos como a estudiantes y ciencia ciudadana.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="arquitectura">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Ingeniería del Observatorio</div>
+            <h2>Cómo Opera Estación Magallanes</h2>
+          </div>
+        </div>
+        <div class="pipeline-grid">
+          <div class="stage">
+            <span class="stage-step">01 · SONDEOS</span>
+            <h3>Captura Horaria</h3>
+            <p>Consultas automatizadas cada hora sobre catálogos activos de ZTF, LSST y actualizaciones de TNS.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-step">02 · TAMIZAJE</span>
+            <h3>Filtro en Memoria</h3>
+            <p>El motor local descarta registros ya procesados y aísla únicamente eventos nuevos o reclasificados.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-step">03 · ANÁLISIS</span>
+            <h3>IA y Cinética</h3>
+            <p>Evaluación con ALeRCE, curvas de luz multibanda, distancia cosmológica y espectroscopía cuando está disponible.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-step">04 · VALIDACIÓN</span>
+            <h3>Escudo TNS</h3>
+            <p>Cruce automático contra la base oficial de la IAU para evitar reportes duplicados en borradores comunitarios.</p>
+          </div>
+          <div class="stage">
+            <span class="stage-step">05 · DIFUSIÓN</span>
+            <h3>Tablero Abierto</h3>
+            <p>Generación de circulares, cartas ópticas DSS2 y despliegue en Aladin Lite v3 con rutas directas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Explora el Mapa del Universo y las Alertas de Hoy</h2>
+            <p>
+              Accede al mapa interactivo de la Vía Láctea, revisa qué explosiones estelares son visibles desde Punta Arenas
+              esta noche o audita las bitácoras operativas en vivo.
+            </p>
+          </div>
+          <a class="btn-primary" href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">
+            Abrir Estación Magallanes →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contacto">
+    <div class="container footer-grid">
+      <div>
+        <strong>Estación Magallanes</strong> · Punta Arenas, Región de Magallanes y de la Antártica Chilena.<br />
+        Contacto científico y divulgación: <a href="mailto:contacto@estacionmagallanes.org">contacto@estacionmagallanes.org</a>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">Centro de Operaciones</a>
+        <a href="https://github.com/Edgardo-Casanova/estacion-magallanes" target="_blank" rel="noopener">Repositorio en GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const CATALOG_URL = "https://raw.githubusercontent.com/Edgardo-Casanova/estacion-magallanes/main/catalogo_maestro.json";
+    const APP_URL = "https://estacion-magallanes.streamlit.app/";
+    const DEC_LIMIT_PA = 36.85;
+
+    const FONT_MAP = { sm: "15px", md: "18px", lg: "21px" };
+
+    function setFontSize(mode) {
+      const val = FONT_MAP[mode] || FONT_MAP.md;
+      document.documentElement.style.fontSize = val;
+      try { localStorage.setItem("em_font_size", mode); } catch (e) {}
+      ["sm", "md", "lg"].forEach(k => {
+        const el = document.getElementById("f-" + k);
+        if (el) el.classList.toggle("active", k === mode);
+      });
+    }
+
+    (function initFont() {
+      let saved = "md";
+      try { saved = localStorage.getItem("em_font_size") || "md"; } catch (e) {}
+      setFontSize(saved);
+    })();
+
+    function escapeHtml(txt) {
+      return String(txt || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function fmtNum(n) {
+      return Number(n).toLocaleString("es-CL");
+    }
+
+    function mjdToLocalStr(mjd) {
+      if (mjd === null || mjd === undefined || isNaN(Number(mjd))) return "Fecha no disp.";
+      const utcMs = (Number(mjd) - 40587) * 86400000;
+      const cl = new Date(utcMs - 3 * 3600000);
+      const y = cl.getUTCFullYear();
+      const m = String(cl.getUTCMonth() + 1).padStart(2, "0");
+      const d = String(cl.getUTCDate()).padStart(2, "0");
+      const hh = String(cl.getUTCHours()).padStart(2, "0");
+      const mm = String(cl.getUTCMinutes()).padStart(2, "0");
+      return `${y}-${m}-${d} ${hh}:${mm} Local`;
+    }
+
+    function describeCategory(ev) {
+      const t = String(ev.tipo || "").toLowerCase();
+      const s = String(ev.survey || "");
+      if (t === "supernova" && s === "TNS_GLOBAL") return { label: "Supernova Confirmada (TNS)", cls: "tns" };
+      if (t === "supernova") return { label: "Candidata a Supernova", cls: "priority" };
+      if (t === "tde") return { label: "Disrupción de Marea (TDE)", cls: "priority" };
+      if (t === "blazar") return { label: "Blazar (Chorro Relativista)", cls: "priority" };
+      if (t === "agn") return { label: "AGN / Cuásar", cls: "" };
+      if (t === "nova") return { label: "Nova / Cataclísmica", cls: "" };
+      if (t === "flare") return { label: "Flare VIP (Enana Roja)", cls: "priority" };
+      return { label: "Evento Transitorio", cls: "" };
+    }
+
+    async function loadLiveTelemetry() {
+      const grid = document.getElementById("live-events-grid");
+      try {
+        const resp = await fetch(CATALOG_URL, { cache: "no-store" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const data = await resp.json();
+        if (!Array.isArray(data) || data.length === 0) throw new Error("Catálogo vacío");
+
+        const mjdNow = Date.now() / 86400000 + 40587;
+        let tnsCount = 0;
+        let weekCount = 0;
+        let southCount = 0;
+        let maxMjd = 0;
+
+        data.forEach(ev => {
+          const t = String(ev.tipo || "").toLowerCase();
+          const s = String(ev.survey || "");
+          if (t === "supernova" && s === "TNS_GLOBAL") tnsCount++;
+          const mjd = Number(ev.mjd_deteccion || 0);
+          if (mjd > maxMjd) maxMjd = mjd;
+          if (mjd >= mjdNow - 7) weekCount++;
+          if (ev.dec !== null && ev.dec !== undefined && Number(ev.dec) <= DEC_LIMIT_PA) southCount++;
+        });
+
+        document.getElementById("stat-total").textContent = fmtNum(data.length);
+        document.getElementById("stat-tns").textContent = fmtNum(tnsCount);
+        document.getElementById("stat-week").textContent = fmtNum(weekCount);
+        document.getElementById("stat-south").textContent = ((100 * southCount) / data.length).toFixed(1) + "%";
+        document.getElementById("stat-updated").textContent = maxMjd > 0 ? ("Últ. evento: " + mjdToLocalStr(maxMjd)) : "En línea";
+
+        const sorted = data.slice().sort((a, b) => Number(b.mjd_deteccion || 0) - Number(a.mjd_deteccion || 0));
+        const picked = [];
+        const used = new Set();
+
+        function pickFirst(fn) {
+          const found = sorted.find(e => !used.has(e.oid) && fn(e));
+          if (found) {
+            used.add(found.oid);
+            picked.push(found);
+          }
+        }
+
+        pickFirst(e => e.survey === "TNS_GLOBAL" && String(e.tipo).toLowerCase() === "supernova");
+        pickFirst(e => ["tde", "flare"].includes(String(e.tipo).toLowerCase()) || (String(e.tipo).toLowerCase() === "supernova" && e.survey !== "TNS_GLOBAL"));
+        pickFirst(e => e.dec !== null && e.dec !== undefined && Number(e.dec) <= DEC_LIMIT_PA);
+        while (picked.length < 4 && picked.length < sorted.length) {
+          pickFirst(() => true);
+        }
+
+        grid.innerHTML = picked.map(ev => {
+          const cat = describeCategory(ev);
+          const raTxt = (ev.ra !== null && ev.ra !== undefined) ? Number(ev.ra).toFixed(4) + "°" : "—";
+          const decTxt = (ev.dec !== null && ev.dec !== undefined) ? Number(ev.dec).toFixed(4) + "°" : "—";
+          const visSur = (ev.dec !== null && ev.dec !== undefined && Number(ev.dec) <= DEC_LIMIT_PA)
+            ? "Observable desde Magallanes"
+            : "Solo hemisferio Norte";
+
+          return `
+            <article class="event-card ${cat.cls}">
+              <div class="event-top">
+                <span>${escapeHtml(cat.label)}</span>
+                <span class="event-badge">${escapeHtml(ev.survey || "")}</span>
+              </div>
+              <div class="event-oid">${escapeHtml(ev.oid || "Evento")}</div>
+              <div class="event-detail">
+                ${escapeHtml(ev.analisis || "Registro activo en monitoreo.")}<br />
+                <span style="color:#94a3b8;">${escapeHtml(mjdToLocalStr(ev.mjd_deteccion))} · ${visSur}</span>
+              </div>
+              <div class="event-coords">
+                RA ${raTxt} | Dec ${decTxt} · <a href="${APP_URL}" target="_blank" rel="noopener">Ver expediente →</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      } catch (err) {
+        document.getElementById("stat-updated").textContent = "Catálogo en Streamlit";
+        grid.innerHTML = `
+          <div class="event-card">
+            <div class="event-oid">Telemetría disponible en el Centro de Operaciones</div>
+            <div class="event-detail">
+              Ingresa directamente al tablero interactivo para consultar el catálogo actualizado en tiempo real.
+            </div>
+            <div class="event-coords"><a href="${APP_URL}" target="_blank" rel="noopener">Abrir Centro de Operaciones →</a></div>
+          </div>
+        `;
+      }
+    }
+
+    loadLiveTelemetry();
+  </script>
+</body>
+</html>
