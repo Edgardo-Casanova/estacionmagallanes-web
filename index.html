@@ -236,12 +236,6 @@
       letter-spacing: -0.02em;
     }
 
-    .hero h1 span {
-      background: linear-gradient(90deg, var(--cyan), #8cecff, var(--magenta));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
     .hero-lead {
       font-size: 1.05rem;
       color: #b7c6d9;
@@ -425,6 +419,13 @@
       color: var(--text-strong);
       word-break: break-word;
     }
+    .event-oid a {
+      color: var(--text-strong);
+      text-decoration: none;
+    }
+    .event-oid a:hover {
+      color: var(--cyan);
+    }
 
     .event-detail {
       font-size: 0.9rem;
@@ -593,7 +594,7 @@
             <span class="pulse-dot"></span>
             Monitoreo Astrofísico Automatizado · Operativo 24/7
           </div>
-          <h1>Vigilancia del <span>Universo Dinámico</span> desde el Extremo Austral</h1>
+          <h1>Vigilancia del Universo Dinámico desde el Extremo Austral</h1>
           <p class="hero-lead">
             <strong>Estación Magallanes</strong> es un broker astrofísico independiente y proyecto de ciencia abierta
             en Punta Arenas, Chile. Procesamos hora a hora alertas de supernovas, núcleos galácticos activos y eventos
@@ -656,8 +657,8 @@
             <div class="section-kicker">Pulso en Tiempo Real</div>
             <h2>Últimas Detecciones Destacadas</h2>
             <p class="section-desc">
-              Lectura automática directa desde el catálogo maestro de la estación. Para explorar curvas de luz,
-              circulares técnicas, cartas ópticas DSS2 y el visor celeste interactivo, ingresa al Centro de Operaciones.
+              Lectura automática directa desde el catálogo maestro de la estación. Haz clic en cualquier evento para abrir
+              directamente su expediente completo con curva de luz, circular técnica, carta óptica DSS2 y visor Aladin.
             </p>
           </div>
           <a class="btn-secondary" href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">
@@ -726,8 +727,8 @@
             <p>Consultas automatizadas cada hora sobre catálogos activos de ZTF, LSST y actualizaciones de TNS.</p>
           </div>
           <div class="stage">
-            <span class="stage-step">02 · TAMIZAJE</span>
-            <h3>Filtro en Memoria</h3>
+            <span class="stage-step">02 · FILTRADO</span>
+            <h3>Filtrado en Memoria</h3>
             <p>El motor local descarta registros ya procesados y aísla únicamente eventos nuevos o reclasificados.</p>
           </div>
           <div class="stage">
@@ -830,14 +831,28 @@
     function describeCategory(ev) {
       const t = String(ev.tipo || "").toLowerCase();
       const s = String(ev.survey || "");
-      if (t === "supernova" && s === "TNS_GLOBAL") return { label: "Supernova Confirmada (TNS)", cls: "tns" };
-      if (t === "supernova") return { label: "Candidata a Supernova", cls: "priority" };
-      if (t === "tde") return { label: "Disrupción de Marea (TDE)", cls: "priority" };
-      if (t === "blazar") return { label: "Blazar (Chorro Relativista)", cls: "priority" };
-      if (t === "agn") return { label: "AGN / Cuásar", cls: "" };
-      if (t === "nova") return { label: "Nova / Cataclísmica", cls: "" };
-      if (t === "flare") return { label: "Flare VIP (Enana Roja)", cls: "priority" };
-      return { label: "Evento Transitorio", cls: "" };
+      if (t === "supernova" && s === "TNS_GLOBAL") return { key: "sn_tns", label: "Supernova Confirmada (TNS)", cls: "tns" };
+      if (t === "supernova") return { key: "sn_cand", label: "Candidata a Supernova", cls: "priority" };
+      if (t === "tde") return { key: "tde", label: "Disrupción de Marea (TDE)", cls: "priority" };
+      if (t === "blazar") return { key: "blazar", label: "Blazar (Chorro Relativista)", cls: "priority" };
+      if (t === "agn") return { key: "agn", label: "AGN / Cuásar", cls: "" };
+      if (t === "nova") return { key: "nova", label: "Nova / Cataclísmica", cls: "" };
+      if (t === "flare") return { key: "flare", label: "Flare VIP (Enana Roja)", cls: "priority" };
+      return { key: "otro", label: "Evento Transitorio", cls: "" };
+    }
+
+    function cleanAnalisis(ev) {
+      const raw = String(ev.analisis || "").trim();
+      const t = String(ev.tipo || "").toLowerCase();
+      const s = String(ev.survey || "");
+      if (s === "TNS_GLOBAL" && t === "supernova") {
+        const low = raw.toLowerCase();
+        if (!raw || low.includes("esperando confirmación") || low.includes("interceptado por tns") || low.startsWith("candidata")) {
+          return "Confirmada espectroscópicamente en TNS (IAU).";
+        }
+        return raw;
+      }
+      return raw || "Registro activo en monitoreo.";
     }
 
     async function loadLiveTelemetry() {
@@ -872,30 +887,42 @@
 
         const sorted = data.slice().sort((a, b) => Number(b.mjd_deteccion || 0) - Number(a.mjd_deteccion || 0));
         const picked = [];
-        const used = new Set();
+        const usedOids = new Set();
+        const usedKeys = new Set();
 
-        function pickFirst(fn) {
-          const found = sorted.find(e => !used.has(e.oid) && fn(e));
+        function pickFirst(fn, uniqueType = true) {
+          const found = sorted.find(e => {
+            if (usedOids.has(e.oid)) return false;
+            const k = describeCategory(e).key;
+            if (uniqueType && usedKeys.has(k)) return false;
+            return fn(e);
+          });
           if (found) {
-            used.add(found.oid);
+            usedOids.add(found.oid);
+            usedKeys.add(describeCategory(found).key);
             picked.push(found);
           }
         }
 
+        // Selección variada: 1) Confirmada TNS, 2) Candidata / TDE / Flare, 3) Blazar / AGN, 4) Nova u otra categoría distinta
         pickFirst(e => e.survey === "TNS_GLOBAL" && String(e.tipo).toLowerCase() === "supernova");
         pickFirst(e => ["tde", "flare"].includes(String(e.tipo).toLowerCase()) || (String(e.tipo).toLowerCase() === "supernova" && e.survey !== "TNS_GLOBAL"));
-        pickFirst(e => e.dec !== null && e.dec !== undefined && Number(e.dec) <= DEC_LIMIT_PA);
+        pickFirst(e => ["blazar", "agn"].includes(String(e.tipo).toLowerCase()));
+        pickFirst(e => String(e.tipo).toLowerCase() === "nova");
         while (picked.length < 4 && picked.length < sorted.length) {
-          pickFirst(() => true);
+          pickFirst(() => true, false);
         }
 
         grid.innerHTML = picked.map(ev => {
           const cat = describeCategory(ev);
+          const detalleLimpio = cleanAnalisis(ev);
           const raTxt = (ev.ra !== null && ev.ra !== undefined) ? Number(ev.ra).toFixed(4) + "°" : "—";
           const decTxt = (ev.dec !== null && ev.dec !== undefined) ? Number(ev.dec).toFixed(4) + "°" : "—";
           const visSur = (ev.dec !== null && ev.dec !== undefined && Number(ev.dec) <= DEC_LIMIT_PA)
             ? "Observable desde Magallanes"
             : "Solo hemisferio Norte";
+          const oidStr = String(ev.oid || "Evento");
+          const eventUrl = APP_URL + "?oid=" + encodeURIComponent(oidStr);
 
           return `
             <article class="event-card ${cat.cls}">
@@ -903,13 +930,15 @@
                 <span>${escapeHtml(cat.label)}</span>
                 <span class="event-badge">${escapeHtml(ev.survey || "")}</span>
               </div>
-              <div class="event-oid">${escapeHtml(ev.oid || "Evento")}</div>
+              <div class="event-oid">
+                <a href="${eventUrl}" target="_blank" rel="noopener">${escapeHtml(oidStr)}</a>
+              </div>
               <div class="event-detail">
-                ${escapeHtml(ev.analisis || "Registro activo en monitoreo.")}<br />
+                ${escapeHtml(detalleLimpio)}<br />
                 <span style="color:#94a3b8;">${escapeHtml(mjdToLocalStr(ev.mjd_deteccion))} · ${visSur}</span>
               </div>
               <div class="event-coords">
-                RA ${raTxt} | Dec ${decTxt} · <a href="${APP_URL}" target="_blank" rel="noopener">Ver expediente →</a>
+                RA ${raTxt} | Dec ${decTxt} · <a href="${eventUrl}" target="_blank" rel="noopener">Ver expediente →</a>
               </div>
             </article>
           `;
