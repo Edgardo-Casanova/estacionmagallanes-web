@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Estación Magallanes · Observatorio Astrofísico Automatizado</title>
-  <meta name="description" content="Observatorio independiente de monitoreo astrofísico automatizado y ciencia abierta desde Punta Arenas, Chile. Seguimiento en tiempo real de supernovas, núcleos galácticos activos y eventos transitorios." />
+  <title>Estación Magallanes · Observatorio Astrofísico Automatizado y Ciencia Abierta</title>
+  <meta name="description" content="Observatorio independiente de monitoreo astrofísico automatizado, ciencia abierta y planificación astrofotográfica desde Punta Arenas, Chile. Alertas en tiempo real de ZTF, Vera C. Rubin (LSST) y TNS." />
   <style>
     :root {
       --bg: #090c12;
@@ -18,7 +18,7 @@
       --cyan: #00e5ff;
       --magenta: #ff2a9d;
       --green: #22c55e;
-      --amber: #f59e0b;
+      --amber: #eab308;
     }
 
     * { box-sizing: border-box; }
@@ -107,13 +107,8 @@
       font-weight: 600;
     }
 
-    .nav-links a {
-      color: var(--text);
-    }
-    .nav-links a:hover {
-      color: var(--cyan);
-      text-decoration: none;
-    }
+    .nav-links a { color: var(--text); }
+    .nav-links a:hover { color: var(--cyan); text-decoration: none; }
 
     .nav-right {
       display: flex;
@@ -189,13 +184,11 @@
     }
 
     /* PORTADA PRINCIPAL */
-    .hero {
-      padding: 58px 0 38px 0;
-    }
+    .hero { padding: 56px 0 36px 0; }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.35fr 0.95fr;
+      grid-template-columns: 1.32fr 0.98fr;
       gap: 28px;
       align-items: center;
     }
@@ -229,7 +222,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(1.9rem, 3.8vw, 2.85rem);
+      font-size: clamp(1.88rem, 3.7vw, 2.75rem);
       line-height: 1.15;
       color: var(--text-strong);
       margin: 0 0 16px 0;
@@ -237,10 +230,10 @@
     }
 
     .hero-lead {
-      font-size: 1.05rem;
+      font-size: 1.03rem;
       color: #b7c6d9;
       margin: 0 0 24px 0;
-      max-width: 650px;
+      max-width: 660px;
     }
 
     .hero-actions {
@@ -251,11 +244,11 @@
     }
 
     .hero-meta {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
     }
 
-    /* PANEL LATERAL EN HERO */
+    /* PANEL DE TELEMETRÍA EN HERO */
     .station-panel {
       background: linear-gradient(160deg, #111a2b 0%, #0c121e 100%);
       border: 1px solid var(--border);
@@ -269,13 +262,14 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       border-bottom: 1px solid var(--border-soft);
       padding-bottom: 10px;
       margin-bottom: 14px;
     }
 
     .station-panel-title {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--cyan);
@@ -283,7 +277,7 @@
     }
 
     .station-panel-time {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       font-family: monospace;
     }
@@ -308,7 +302,7 @@
     }
 
     .mini-stat-value {
-      font-size: 1.55rem;
+      font-size: 1.52rem;
       font-weight: 800;
       color: var(--text-strong);
       line-height: 1.15;
@@ -323,14 +317,14 @@
     .networks-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-top: 14px;
       padding-top: 12px;
       border-top: 1px solid var(--border-soft);
     }
 
     .net-tag {
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
       padding: 4px 10px;
       border-radius: 999px;
@@ -340,9 +334,7 @@
     }
 
     /* SECCIONES */
-    section {
-      padding: 36px 0;
-    }
+    section { padding: 36px 0; }
 
     .section-head {
       display: flex;
@@ -363,7 +355,7 @@
     }
 
     h2 {
-      font-size: 1.6rem;
+      font-size: 1.58rem;
       margin: 0;
       color: var(--text-strong);
       letter-spacing: -0.01em;
@@ -371,15 +363,15 @@
 
     .section-desc {
       color: var(--muted);
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       margin: 6px 0 0 0;
-      max-width: 720px;
+      max-width: 760px;
     }
 
-    /* TARJETAS EN VIVO */
+    /* TARJETAS DE DETECCIONES EN VIVO */
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 16px;
     }
 
@@ -395,13 +387,14 @@
     }
     .event-card.tns { border-top-color: var(--green); }
     .event-card.priority { border-top-color: var(--magenta); }
+    .event-card.tde { border-top-color: var(--amber); }
 
     .event-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      font-size: 0.78rem;
+      font-size: 0.77rem;
       font-weight: 700;
     }
 
@@ -411,68 +404,144 @@
       background: #162235;
       border: 1px solid #2b3f5e;
       color: #cbd5e1;
+      white-space: nowrap;
     }
 
     .event-oid {
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       font-weight: 800;
       color: var(--text-strong);
       word-break: break-word;
     }
-    .event-oid a {
-      color: var(--text-strong);
-      text-decoration: none;
-    }
-    .event-oid a:hover {
-      color: var(--cyan);
-    }
+    .event-oid a { color: var(--text-strong); text-decoration: none; }
+    .event-oid a:hover { color: var(--cyan); }
 
     .event-detail {
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       color: #c2d1e3;
       line-height: 1.45;
     }
 
     .event-coords {
       font-family: monospace;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       margin-top: auto;
       padding-top: 8px;
       border-top: 1px solid var(--border-soft);
+      line-height: 1.5;
     }
 
-    /* PILARES Y ARQUITECTURA */
+    /* MÓDULOS Y CAPACIDADES */
     .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 18px;
     }
 
     .pillar-card {
       background: var(--bg-panel);
       border: 1px solid var(--border);
+      border-top: 3px solid var(--cyan);
       border-radius: 12px;
       padding: 20px 22px;
     }
+    .pillar-card.magenta { border-top-color: var(--magenta); }
+    .pillar-card.green { border-top-color: var(--green); }
 
-    .pillar-icon {
-      font-size: 1.5rem;
-      margin-bottom: 8px;
+    .pillar-kicker {
+      font-size: 0.75rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #7eeeff;
+      margin-bottom: 6px;
     }
+    .pillar-card.magenta .pillar-kicker { color: #ff85c8; }
+    .pillar-card.green .pillar-kicker { color: #86efac; }
 
     .pillar-card h3 {
       margin: 0 0 8px 0;
-      font-size: 1.12rem;
+      font-size: 1.14rem;
       color: var(--text-strong);
     }
 
     .pillar-card p {
       margin: 0;
-      font-size: 0.93rem;
+      font-size: 0.92rem;
       color: #b7c6d9;
+      line-height: 1.55;
     }
 
+    /* SECCIÓN DE ASTROFOTOGRAFÍA Y NIVELES INSTRUMENTALES */
+    .astro-panel {
+      background: linear-gradient(155deg, rgba(16, 23, 36, 0.98) 0%, rgba(12, 18, 30, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .tier-card {
+      background: var(--bg-panel-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--green);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .tier-card.t2 { border-left-color: var(--cyan); }
+    .tier-card.t3 { border-left-color: var(--amber); }
+    .tier-card.t4 { border-left-color: var(--magenta); }
+
+    .tier-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-strong);
+      margin-bottom: 4px;
+    }
+
+    .tier-mag {
+      font-family: monospace;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #7eeeff;
+      margin-bottom: 6px;
+    }
+
+    .tier-card p {
+      margin: 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    .astro-features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.88rem;
+      color: #c2d1e3;
+    }
+
+    .astro-feat strong {
+      color: var(--text-strong);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* FLUJO OPERATIVO (5 ETAPAS) */
     .pipeline-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -507,9 +576,9 @@
 
     .stage p {
       margin: 0;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       color: var(--muted);
-      line-height: 1.45;
+      line-height: 1.46;
     }
 
     /* BANNER FINAL */
@@ -526,7 +595,7 @@
     }
 
     .cta-box h2 { font-size: 1.45rem; margin-bottom: 6px; }
-    .cta-box p { margin: 0; color: #c2d1e3; max-width: 680px; font-size: 0.96rem; }
+    .cta-box p { margin: 0; color: #c2d1e3; max-width: 700px; font-size: 0.95rem; }
 
     footer {
       border-top: 1px solid var(--border-soft);
@@ -562,13 +631,14 @@
         />
         <span>
           Estación Magallanes
-          <span class="brand-sub">Punta Arenas · 53° 09' S, 70° 54' W</span>
+          <span class="brand-sub">Punta Arenas · 53° 09' S, 70° 54' W · UTC-3</span>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="Secciones principales">
-        <a href="#envivo">En vivo</a>
-        <a href="#mision">Ciencia abierta</a>
+        <a href="#envivo">Detecciones</a>
+        <a href="#modulos">Capacidades</a>
+        <a href="#astrofotografia">Planificador</a>
         <a href="#arquitectura">Arquitectura</a>
         <a href="#contacto">Contacto</a>
       </nav>
@@ -580,7 +650,7 @@
           <button class="font-btn" id="f-lg" onclick="setFontSize('lg')" title="Letra grande">Grande</button>
         </div>
         <a class="btn-primary" href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">
-          Centro de Operaciones →
+          Abrir Plataforma →
         </a>
       </div>
     </div>
@@ -592,59 +662,63 @@
         <div>
           <div class="live-badge">
             <span class="pulse-dot"></span>
-            Monitoreo Astrofísico Automatizado · Operativo 24/7
+            Observatorio Astrofísico Automatizado · Operación Continua 24/7
           </div>
-          <h1>Vigilancia del Universo Dinámico desde el Extremo Austral</h1>
+          <h1>Monitoreo del Universo Transitorio y Seguimiento Astrofotográfico</h1>
           <p class="hero-lead">
-            <strong>Estación Magallanes</strong> es un broker astrofísico independiente y proyecto de ciencia abierta
-            en Punta Arenas, Chile. Procesamos hora a hora alertas de supernovas, núcleos galácticos activos y eventos
-            extremos, conectando datos profesionales de grandes telescopios con investigadores, astrónomos aficionados y público curioso.
+            <strong>Estación Magallanes</strong> es un broker astrofísico independiente y plataforma de ciencia abierta
+            que opera desde Punta Arenas, Chile. Analizamos hora a hora alertas de supernovas, disrupciones de marea,
+            núcleos galácticos activos y erupciones estelares en las redes <strong>ZTF</strong>, <strong>Vera C. Rubin (LSST)</strong>
+            y <strong>TNS / IAU</strong>, transformándolas en expedientes verificados y planes nocturnos de captura para
+            observadores de cualquier latitud.
           </p>
           <div class="hero-actions">
             <a class="btn-primary" href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">
               🛰️ Entrar al Centro de Operaciones
             </a>
-            <a class="btn-secondary" href="#envivo">
-              🌌 Ver últimas detecciones
+            <a class="btn-secondary" href="#astrofotografia">
+              🔭 Ver Planificador Nocturno
             </a>
           </div>
           <div class="hero-meta">
-            Acceso público gratuito · Mapas interactivos Aladin Lite · Cartas ópticas DSS2 · Observabilidad local para Magallanes
+            Fichas abiertas JSON · Espectroscopía SDSS · Visor Todo-Cielo Aladin Lite v3 · Coordenadas J2000 y filtro por apertura instrumental
           </div>
         </div>
 
         <aside class="station-panel" aria-label="Telemetría viva del catálogo">
           <div class="station-panel-head">
-            <span class="station-panel-title">Telemetría del Catálogo</span>
+            <span class="station-panel-title">Telemetría en Vivo del Catálogo</span>
             <span class="station-panel-time" id="stat-updated">Sincronizando…</span>
           </div>
           <div class="mini-stats">
             <div class="mini-stat">
               <div class="mini-stat-label">Eventos catalogados</div>
               <div class="mini-stat-value" id="stat-total">—</div>
-              <div class="mini-stat-sub">Historial acumulado</div>
+              <div class="mini-stat-sub">Catálogo maestro acumulado</div>
             </div>
             <div class="mini-stat">
-              <div class="mini-stat-label">Supernovas TNS</div>
+              <div class="mini-stat-label">Supernovas confirmadas</div>
               <div class="mini-stat-value" id="stat-tns">—</div>
-              <div class="mini-stat-sub">Confirmadas IAU</div>
+              <div class="mini-stat-sub">Validadas en TNS / IAU</div>
             </div>
             <div class="mini-stat">
               <div class="mini-stat-label">Últimos 7 días</div>
               <div class="mini-stat-value" id="stat-week">—</div>
-              <div class="mini-stat-sub">Actividad reciente</div>
+              <div class="mini-stat-sub">Detecciones recientes</div>
             </div>
             <div class="mini-stat">
-              <div class="mini-stat-label">Visibles desde Magallanes</div>
+              <div class="mini-stat-label">Cielo austral</div>
               <div class="mini-stat-value" id="stat-south">—</div>
-              <div class="mini-stat-sub">Dec ≤ +36.85°</div>
+              <div class="mini-stat-sub">Dec ≤ +36,85° (53°09' S)</div>
             </div>
           </div>
           <div class="networks-row">
-            <span class="net-tag">ZTF (Palomar)</span>
-            <span class="net-tag">Vera C. Rubin / LSST</span>
+            <span class="net-tag">ZTF (Norte)</span>
+            <span class="net-tag">Vera C. Rubin / LSST (Sur)</span>
             <span class="net-tag">TNS / IAU</span>
             <span class="net-tag">IA ALeRCE</span>
+            <span class="net-tag">SDSS Espectros</span>
+            <span class="net-tag">Cloudflare R2</span>
           </div>
         </aside>
       </div>
@@ -657,8 +731,9 @@
             <div class="section-kicker">Pulso en Tiempo Real</div>
             <h2>Últimas Detecciones Destacadas</h2>
             <p class="section-desc">
-              Lectura automática directa desde el catálogo maestro de la estación. Haz clic en cualquier evento para abrir
-              directamente su expediente completo con curva de luz, circular técnica, carta óptica DSS2 y visor Aladin.
+              Sincronización directa con el catálogo maestro del observatorio. Selecciona cualquier objeto para abrir su
+              expediente interactivo con curva de luz, ficha técnica JSON, coordenadas J2000 de apuntado, ventana de
+              oscuridad local y carta de identificación pre-evento en Aladin Lite v3.
             </p>
           </div>
           <a class="btn-secondary" href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">
@@ -669,44 +744,110 @@
         <div class="cards-grid" id="live-events-grid">
           <div class="event-card">
             <div class="event-oid">Cargando telemetría…</div>
-            <div class="event-detail">Consultando el catálogo abierto de Estación Magallanes en GitHub.</div>
+            <div class="event-detail">Consultando el catálogo abierto de Estación Magallanes.</div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="mision">
+    <section id="modulos">
       <div class="container">
         <div class="section-head">
           <div>
-            <div class="section-kicker">Propósito Científico y Ciudadano</div>
-            <h2>Rigor Técnico Abierto a Toda la Comunidad</h2>
+            <div class="section-kicker">Capacidades Actuales del Observatorio</div>
+            <h2>Ciencia Abierta, Análisis Físico y Observación Práctica</h2>
+            <p class="section-desc">
+              La plataforma integra vigilancia automatizada de grandes sondeos profesionales con herramientas concretas
+              para investigadores, astrofotógrafos y observadores ciudadanos en ambos hemisferios.
+            </p>
           </div>
         </div>
         <div class="pillars-grid">
           <div class="pillar-card">
-            <div class="pillar-icon">🔭</div>
-            <h3>Seguimiento Sinóptico Continuo</h3>
+            <div class="pillar-kicker">Centro de Operaciones</div>
+            <h3>🛰️ Patrullaje Multi-Red y Mapa Todo-Cielo</h3>
             <p>
-              Rastreamos automáticamente flujos de alertas de observatorios de clase mundial como ZTF y Vera C. Rubin (LSST),
-              cruzándolos con las confirmaciones espectroscópicas oficiales del Transient Name Server (TNS / IAU).
+              Monitoreo horario sobre los flujos de alertas de <strong>ZTF</strong>, el <strong>Observatorio Vera C. Rubin (LSST)</strong>
+              y las confirmaciones oficiales de la <strong>IAU (TNS)</strong>. Las detecciones se proyectan sobre un visor celeste
+              interactivo de cielo completo en <strong>Aladin Lite v3</strong> (proyecciones Aitoff y Esfera 3D en Mellinger, DSS2 y 2MASS)
+              y una grilla analítica con el plano galáctico.
             </p>
           </div>
-          <div class="pillar-card">
-            <div class="pillar-icon">🧭</div>
-            <h3>Cielo Austral sobre Punta Arenas</h3>
+          <div class="pillar-card magenta">
+            <div class="pillar-kicker">Planificador Nocturno</div>
+            <h3>🔭 Agenda Astrofotográfica para Cualquier Latitud</h3>
             <p>
-              Cada evento incorpora cálculo geométrico local para latitud 53°09' S: altura actual, hora de culminación,
-              masa de aire y agenda de objetos observables desde la Patagonia y el hemisferio sur.
+              Calcula de forma analítica la <strong>ventana real de oscuridad solar</strong> (noche astronómica o náutica)
+              en Punta Arenas o en cualquier ciudad y coordenada del mundo. Filtra los blancos según la apertura del telescopio,
+              grafica curvas de elevación nocturna, entrega coordenadas <strong>J2000 sexagesimales</strong> para monturas GoTo
+              y exporta la sesión en <code>.csv</code>.
             </p>
           </div>
-          <div class="pillar-card">
-            <div class="pillar-icon">🛡️</div>
-            <h3>Clasificación, Escudo TNS y Acceso Libre</h3>
+          <div class="pillar-card green">
+            <div class="pillar-kicker">Alertas y Expedientes</div>
+            <h3>🌈 Cinética Intrabanda, Espectroscopía y JSON</h3>
             <p>
-              Combinamos clasificación con IA (ALeRCE), análisis cinético de curvas de luz y verificación anti-duplicidad
-              para publicar expedientes claros que sirven tanto a colegas técnicos como a estudiantes y ciencia ciudadana.
+              Combina redes neuronales (<strong>ALeRCE</strong>) con <strong>cuatro compuertas físicas de cinética fotométrica</strong>,
+              análisis espectroscópico calibrado en vacío sobre archivo <strong>SDSS</strong> (detección SNR de líneas de emisión y absorción),
+              cruce con SIMBAD, Gaia, NED y el archivo de exoplanetas de la NASA (<strong>Flares VIP</strong>), publicando
+              <strong>Fichas Técnicas abiertas en JSON</strong>.
             </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="astrofotografia">
+      <div class="container">
+        <div class="astro-panel">
+          <div class="section-head" style="margin-bottom:10px;">
+            <div>
+              <div class="section-kicker">De la Alerta Digital al Telescopio</div>
+              <h2>Planificación por Capacidad Instrumental e Identificación de Campo</h2>
+              <p class="section-desc">
+                Los grandes observatorios como Vera C. Rubin detectan objetos hasta más allá de magnitud 22. Para separar
+                esas fuentes profundas de los fenómenos realmente fotografiables por aficionados, cada expediente y el
+                <strong>Planificador Nocturno</strong> clasifican los objetivos en cuatro escalas de brillo y apertura:
+              </p>
+            </div>
+          </div>
+
+          <div class="tiers-grid">
+            <div class="tier-card">
+              <span class="tier-badge">🔭 Nivel 1 · Alcance Amplio</span>
+              <div class="tier-mag">Brillo ≤ 14,5 mag</div>
+              <p>Abordable con refractores compactos (50–80 mm), teleobjetivos luminosos o telescopios inteligentes con integraciones breves.</p>
+            </div>
+            <div class="tier-card t2">
+              <span class="tier-badge">📷 Nivel 2 · Aficionado Medio</span>
+              <div class="tier-mag">14,5 a 17,5 mag</div>
+              <p>Seguimiento con telescopios de 80–150 mm y cámara CMOS astronómica dedicada, o equipos compactos con apilado de 25–45 min.</p>
+            </div>
+            <div class="tier-card t3">
+              <span class="tier-badge">🌌 Nivel 3 · Campo Profundo</span>
+              <div class="tier-mag">17,5 a 19,5 mag</div>
+              <p>Requiere aberturas de 150–280 mm sobre montura ecuatorial con autoguiado, cámara refrigerada y apilado prolongado en cielo oscuro.</p>
+            </div>
+            <div class="tier-card t4">
+              <span class="tier-badge">🏛️ Nivel 4 · Nivel Observatorio</span>
+              <div class="tier-mag">&gt; 19,5 mag (LSST)</div>
+              <p>Fuentes extragalácticas muy débiles que habitualmente exigen instrumentación ≥ 300–400 mm bajo cielos oscuros de investigación.</p>
+            </div>
+          </div>
+
+          <div class="astro-features">
+            <div class="astro-feat">
+              <strong>🎯 Coordenadas J2000 en Doble Formato</strong>
+              Copiado en un clic en formato sexagesimal (<code>HH:MM:SS ±DD:MM:SS</code> para GoTo, ASIAIR, N.I.N.A., KStars o Stellarium) y decimal (<em>plate-solving</em>).
+            </div>
+            <div class="astro-feat">
+              <strong>🗺️ Carta Pre-Evento con Encuadres de Cámara</strong>
+              Visor Aladin Lite con campos de <code>30'</code>, <code>15'</code>, <code>5'</code> y <code>1,5'</code> sobre DSS2 y Legacy DR10 para contrastar tu foto con el cielo previo a la explosión.
+            </div>
+            <div class="astro-feat">
+              <strong>🌍 Observador Configurable y Guía UTC</strong>
+              Configurado por defecto en Punta Arenas (<code>UTC-3</code>), con buscador mundial de localidades, coordenadas manuales y referencia didáctica de tiempo universal.
+            </div>
           </div>
         </div>
       </div>
@@ -717,34 +858,34 @@
         <div class="section-head">
           <div>
             <div class="section-kicker">Ingeniería del Observatorio</div>
-            <h2>Cómo Opera Estación Magallanes</h2>
+            <h2>Flujo Operativo Automatizado en Cinco Etapas</h2>
           </div>
         </div>
         <div class="pipeline-grid">
           <div class="stage">
             <span class="stage-step">01 · SONDEOS</span>
-            <h3>Captura Horaria</h3>
-            <p>Consultas automatizadas cada hora sobre catálogos activos de ZTF, LSST y actualizaciones de TNS.</p>
+            <h3>Patrullaje Horario</h3>
+            <p>Consultas automatizadas cada hora sobre alertas de ZTF (norte), Vera C. Rubin / LSST (sur) y confirmaciones oficiales TNS / IAU.</p>
           </div>
           <div class="stage">
-            <span class="stage-step">02 · FILTRADO</span>
-            <h3>Filtrado en Memoria</h3>
-            <p>El motor local descarta registros ya procesados y aísla únicamente eventos nuevos o reclasificados.</p>
+            <span class="stage-step">02 · MEMORIA</span>
+            <h3>Filtrado Incremental</h3>
+            <p>El motor <code>hunter.py</code> descarta en memoria los objetos ya evaluados para procesar únicamente eventos nuevos o con evolución relevante.</p>
           </div>
           <div class="stage">
-            <span class="stage-step">03 · ANÁLISIS</span>
-            <h3>IA y Cinética</h3>
-            <p>Evaluación con ALeRCE, curvas de luz multibanda, distancia cosmológica y espectroscopía cuando está disponible.</p>
+            <span class="stage-step">03 · FÍSICA E IA</span>
+            <h3>Cinética y Espectros</h3>
+            <p>Clasificación ALeRCE con cuatro compuertas cinéticas intrabanda, cruce con SIMBAD/Gaia/NED/NASA y espectroscopía en vacío (SDSS).</p>
           </div>
           <div class="stage">
-            <span class="stage-step">04 · VALIDACIÓN</span>
-            <h3>Escudo TNS</h3>
-            <p>Cruce automático contra la base oficial de la IAU para evitar reportes duplicados en borradores comunitarios.</p>
+            <span class="stage-step">04 · CRUCE IAU</span>
+            <h3>Vinculación TNS</h3>
+            <p>Verificación cruzada automática frente al Transient Name Server para asociar designaciones oficiales IAU y evitar duplicidades entre redes.</p>
           </div>
           <div class="stage">
-            <span class="stage-step">05 · DIFUSIÓN</span>
-            <h3>Tablero Abierto</h3>
-            <p>Generación de circulares, cartas ópticas DSS2 y despliegue en Aladin Lite v3 con rutas directas.</p>
+            <span class="stage-step">05 · NUBE ABIERTA</span>
+            <h3>R2, JSON y Planificador</h3>
+            <p>Publicación de gráficos WebP en Cloudflare R2, fichas técnicas JSON, mapas en Aladin Lite v3 y agenda nocturna de captura.</p>
           </div>
         </div>
       </div>
@@ -754,14 +895,14 @@
       <div class="container">
         <div class="cta-box">
           <div>
-            <h2>Explora el Mapa del Universo y las Alertas de Hoy</h2>
+            <h2>Explora el Mapa Celeste o Planifica tu Próxima Sesión Nocturna</h2>
             <p>
-              Accede al mapa interactivo de la Vía Láctea, revisa qué explosiones estelares son visibles desde Punta Arenas
-              esta noche o audita las bitácoras operativas en vivo.
+              Ingresa a la plataforma interactiva para recorrer las detecciones en tiempo real sobre la Vía Láctea,
+              descargar fichas técnicas abiertas o armar tu agenda de apuntado J2000 según tu ubicación y telescopio.
             </p>
           </div>
           <a class="btn-primary" href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">
-            Abrir Estación Magallanes →
+            Entrar a Estación Magallanes →
           </a>
         </div>
       </div>
@@ -771,11 +912,11 @@
   <footer id="contacto">
     <div class="container footer-grid">
       <div>
-        <strong>Estación Magallanes</strong> · Punta Arenas, Región de Magallanes y de la Antártica Chilena.<br />
+        <strong>Estación Magallanes</strong> · Punta Arenas, Región de Magallanes y de la Antártica Chilena (<code>53° 09' S, 70° 54' W</code>).<br />
         Contacto científico y divulgación: <a href="mailto:contacto@estacionmagallanes.org">contacto@estacionmagallanes.org</a>
       </div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;">
-        <a href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">Centro de Operaciones</a>
+        <a href="https://estacion-magallanes.streamlit.app/" target="_blank" rel="noopener">Plataforma Interactiva</a>
         <a href="https://github.com/Edgardo-Casanova/estacion-magallanes" target="_blank" rel="noopener">Repositorio en GitHub</a>
       </div>
     </div>
@@ -816,6 +957,29 @@
       return Number(n).toLocaleString("es-CL");
     }
 
+    function formatJ2000Sexagesimal(raDeg, decDeg) {
+      if (raDeg === null || raDeg === undefined || decDeg === null || decDeg === undefined) return null;
+      const ra = ((Number(raDeg) % 360) + 360) % 360;
+      const dec = Math.max(-90, Math.min(90, Number(decDeg)));
+
+      const totalRaCs = Math.round((ra / 15) * 360000) % (24 * 360000);
+      const raH = Math.floor(totalRaCs / 360000);
+      const remRa = totalRaCs % 360000;
+      const raM = Math.floor(remRa / 6000);
+      const raS = ((remRa % 6000) / 100).toFixed(2).padStart(5, "0");
+
+      const signDec = dec >= 0 ? "+" : "-";
+      const totalDecDs = Math.min(Math.round(Math.abs(dec) * 36000), 90 * 36000);
+      const decD = Math.floor(totalDecDs / 36000);
+      const remDec = totalDecDs % 36000;
+      const decM = Math.floor(remDec / 600);
+      const decS = ((remDec % 600) / 10).toFixed(1).padStart(4, "0");
+
+      const raStr = String(raH).padStart(2, "0") + ":" + String(raM).padStart(2, "0") + ":" + raS;
+      const decStr = signDec + String(decD).padStart(2, "0") + ":" + String(decM).padStart(2, "0") + ":" + decS;
+      return raStr + " " + decStr;
+    }
+
     function mjdToLocalStr(mjd) {
       if (mjd === null || mjd === undefined || isNaN(Number(mjd))) return "Fecha no disp.";
       const utcMs = (Number(mjd) - 40587) * 86400000;
@@ -825,26 +989,31 @@
       const d = String(cl.getUTCDate()).padStart(2, "0");
       const hh = String(cl.getUTCHours()).padStart(2, "0");
       const mm = String(cl.getUTCMinutes()).padStart(2, "0");
-      return `${y}-${m}-${d} ${hh}:${mm} Local`;
+      return `${y}-${m}-${d} ${hh}:${mm} UTC-3`;
     }
 
+    // Clasificación canónica idéntica a clasificar_evento_canonico() en app.py v28.1
     function describeCategory(ev) {
-      const t = String(ev.tipo || "").toLowerCase();
-      const s = String(ev.survey || "");
-      if (t === "supernova" && s === "TNS_GLOBAL") return { key: "sn_tns", label: "Supernova Confirmada (TNS)", cls: "tns" };
-      if (t === "supernova") return { key: "sn_cand", label: "Candidata a Supernova", cls: "priority" };
-      if (t === "tde") return { key: "tde", label: "Disrupción de Marea (TDE)", cls: "priority" };
+      const t = String(ev.tipo || "").toLowerCase().trim();
+      const s = String(ev.survey || "").trim();
+      if (t === "tde") return { key: "tde", label: "Disrupción de Marea (TDE)", cls: "tde" };
+      if (t === "nova") return { key: "nova", label: "Nova / Cataclísmica", cls: "" };
       if (t === "blazar") return { key: "blazar", label: "Blazar (Chorro Relativista)", cls: "priority" };
       if (t === "agn") return { key: "agn", label: "AGN / Cuásar", cls: "" };
-      if (t === "nova") return { key: "nova", label: "Nova / Cataclísmica", cls: "" };
-      if (t === "flare") return { key: "flare", label: "Flare VIP (Enana Roja)", cls: "priority" };
+      if (t === "flare") {
+        return ev.vip
+          ? { key: "flare", label: "Flare Estelar · VIP (Exoplanetas)", cls: "priority" }
+          : { key: "flare", label: "Flare Estelar", cls: "priority" };
+      }
+      if (t === "supernova" && s === "TNS_GLOBAL") return { key: "sn_tns", label: "Supernova Confirmada (TNS)", cls: "tns" };
+      if (t === "supernova") return { key: "sn_cand", label: "Candidata a Supernova", cls: "priority" };
       return { key: "otro", label: "Evento Transitorio", cls: "" };
     }
 
     function cleanAnalisis(ev) {
       const raw = String(ev.analisis || "").trim();
-      const t = String(ev.tipo || "").toLowerCase();
-      const s = String(ev.survey || "");
+      const t = String(ev.tipo || "").toLowerCase().trim();
+      const s = String(ev.survey || "").trim();
       if (s === "TNS_GLOBAL" && t === "supernova") {
         const low = raw.toLowerCase();
         if (!raw || low.includes("esperando confirmación") || low.includes("interceptado por tns") || low.startsWith("candidata")) {
@@ -870,9 +1039,8 @@
         let maxMjd = 0;
 
         data.forEach(ev => {
-          const t = String(ev.tipo || "").toLowerCase();
-          const s = String(ev.survey || "");
-          if (t === "supernova" && s === "TNS_GLOBAL") tnsCount++;
+          const cat = describeCategory(ev);
+          if (cat.key === "sn_tns") tnsCount++;
           const mjd = Number(ev.mjd_deteccion || 0);
           if (mjd > maxMjd) maxMjd = mjd;
           if (mjd >= mjdNow - 7) weekCount++;
@@ -882,8 +1050,8 @@
         document.getElementById("stat-total").textContent = fmtNum(data.length);
         document.getElementById("stat-tns").textContent = fmtNum(tnsCount);
         document.getElementById("stat-week").textContent = fmtNum(weekCount);
-        document.getElementById("stat-south").textContent = ((100 * southCount) / data.length).toFixed(1) + "%";
-        document.getElementById("stat-updated").textContent = maxMjd > 0 ? ("Últ. evento: " + mjdToLocalStr(maxMjd)) : "En línea";
+        document.getElementById("stat-south").textContent = ((100 * southCount) / data.length).toFixed(1).replace(".", ",") + "%";
+        document.getElementById("stat-updated").textContent = maxMjd > 0 ? ("Últ. ciclo: " + mjdToLocalStr(maxMjd)) : "En línea";
 
         const sorted = data.slice().sort((a, b) => Number(b.mjd_deteccion || 0) - Number(a.mjd_deteccion || 0));
         const picked = [];
@@ -904,11 +1072,11 @@
           }
         }
 
-        // Selección variada: 1) Confirmada TNS, 2) Candidata / TDE / Flare, 3) Blazar / AGN, 4) Nova u otra categoría distinta
-        pickFirst(e => e.survey === "TNS_GLOBAL" && String(e.tipo).toLowerCase() === "supernova");
-        pickFirst(e => ["tde", "flare"].includes(String(e.tipo).toLowerCase()) || (String(e.tipo).toLowerCase() === "supernova" && e.survey !== "TNS_GLOBAL"));
-        pickFirst(e => ["blazar", "agn"].includes(String(e.tipo).toLowerCase()));
-        pickFirst(e => String(e.tipo).toLowerCase() === "nova");
+        // Selección variada representativa del catálogo activo
+        pickFirst(e => describeCategory(e).key === "sn_tns");
+        pickFirst(e => ["tde", "flare", "sn_cand"].includes(describeCategory(e).key));
+        pickFirst(e => ["blazar", "agn"].includes(describeCategory(e).key));
+        pickFirst(e => describeCategory(e).key === "nova");
         while (picked.length < 4 && picked.length < sorted.length) {
           pickFirst(() => true, false);
         }
@@ -916,13 +1084,17 @@
         grid.innerHTML = picked.map(ev => {
           const cat = describeCategory(ev);
           const detalleLimpio = cleanAnalisis(ev);
+          const j2000Sex = formatJ2000Sexagesimal(ev.ra, ev.dec);
           const raTxt = (ev.ra !== null && ev.ra !== undefined) ? Number(ev.ra).toFixed(4) + "°" : "—";
-          const decTxt = (ev.dec !== null && ev.dec !== undefined) ? Number(ev.dec).toFixed(4) + "°" : "—";
+          const decTxt = (ev.dec !== null && ev.dec !== undefined) ? (Number(ev.dec) >= 0 ? "+" : "") + Number(ev.dec).toFixed(4) + "°" : "—";
           const visSur = (ev.dec !== null && ev.dec !== undefined && Number(ev.dec) <= DEC_LIMIT_PA)
-            ? "Observable desde Magallanes"
-            : "Solo hemisferio Norte";
+            ? "Accesible hemisferio Sur"
+            : "Cielo boreal";
           const oidStr = String(ev.oid || "Evento");
           const eventUrl = APP_URL + "?oid=" + encodeURIComponent(oidStr);
+          const lineaCoords = j2000Sex
+            ? `J2000 ${escapeHtml(j2000Sex)}<br />RA ${raTxt} | Dec ${decTxt}`
+            : `RA ${raTxt} | Dec ${decTxt}`;
 
           return `
             <article class="event-card ${cat.cls}">
@@ -938,20 +1110,20 @@
                 <span style="color:#94a3b8;">${escapeHtml(mjdToLocalStr(ev.mjd_deteccion))} · ${visSur}</span>
               </div>
               <div class="event-coords">
-                RA ${raTxt} | Dec ${decTxt} · <a href="${eventUrl}" target="_blank" rel="noopener">Ver expediente →</a>
+                ${lineaCoords} · <a href="${eventUrl}" target="_blank" rel="noopener">Abrir expediente →</a>
               </div>
             </article>
           `;
         }).join("");
       } catch (err) {
-        document.getElementById("stat-updated").textContent = "Catálogo en Streamlit";
+        document.getElementById("stat-updated").textContent = "Catálogo en plataforma";
         grid.innerHTML = `
           <div class="event-card">
             <div class="event-oid">Telemetría disponible en el Centro de Operaciones</div>
             <div class="event-detail">
-              Ingresa directamente al tablero interactivo para consultar el catálogo actualizado en tiempo real.
+              Ingresa directamente a la plataforma interactiva para consultar el catálogo actualizado y el Planificador Nocturno.
             </div>
-            <div class="event-coords"><a href="${APP_URL}" target="_blank" rel="noopener">Abrir Centro de Operaciones →</a></div>
+            <div class="event-coords"><a href="${APP_URL}" target="_blank" rel="noopener">Abrir plataforma →</a></div>
           </div>
         `;
       }
